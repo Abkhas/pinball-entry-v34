@@ -50,11 +50,11 @@ for (let i = 0; i < 600 && !done; i++) {
     await page.screenshot({ path: `${OUT}/02-aim.jpg`, type: 'jpeg', quality: 85 });
     const fin = await st();
     console.log('SHOT 02-aim at ' + elapsed() + ':', JSON.stringify(fin));
-    const shots = JSON.parse(readFileSync(`${OUT}/shots.json`, 'utf8'));
+    const shots = JSON.parse(readFileSync("/home/hatch/workspace/pinball-entry-v34/dev/shots.json", 'utf8'));
     shots['02-aim'] = { ...fin, at: elapsed(), file: '02-aim.jpg', session: 3,
       note: 'Re-shot in a third live-play session: ball high on the table moving up (a shot in flight). First-session 02 was taken 0.1s after the cover and looked near-identical.' };
     shots._meta.session3Note = '02-aim.jpg re-shot in a third live-play session for a distinct aim moment; 01/03/04 are from session 1 (full re-shoot).';
-    writeFileSync(`${OUT}/shots.json`, JSON.stringify(shots, null, 2) + '\n');
+    writeFileSync("/home/hatch/workspace/pinball-entry-v34/dev/shots.json", JSON.stringify(shots, null, 2) + '\n');
     done = true;
     break;
   }

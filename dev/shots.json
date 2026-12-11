@@ -106,7 +106,7 @@
     "note": "ECLIPSE multiball did not trigger in this session; shot is the best real live-play moment instead (highest score reached 103875)."
   },
   "_meta": {
-    "game": "ORRERY — Clockwork Observatory Pinball",
+    "game": "ORRERY \u2014 Clockwork Observatory Pinball",
     "viewport": {
       "width": 1024,
       "height": 640
@@ -119,6 +119,7 @@
     "seed": null,
     "seedNote": "game has no RNG seed; starfield is deterministic, nudges use Math.random; session started 2026-12-11T09:42:39.152Z",
     "totalElapsed": "36.1s",
-    "session3Note": "02-aim.jpg re-shot in a third live-play session for a distinct aim moment; 01/03/04 are from session 1 (full re-shoot)."
+    "session3Note": "02-aim.jpg re-shot in a third live-play session for a distinct aim moment; 01/03/04 are from session 1 (full re-shoot).",
+    "locationNote": "Moved from screenshots/shots.json to dev/shots.json: buildDossier counts every file in screenshots/ against the 4-image cap, so the JSON broke main.ts (5 files). Same content, same record."
   }
 }

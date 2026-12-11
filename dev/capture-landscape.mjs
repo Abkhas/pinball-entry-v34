@@ -185,7 +185,7 @@ shots._meta = {
   seedNote: 'game has no RNG seed; starfield is deterministic, nudges use Math.random; session started ' + new Date(t0).toISOString(),
   totalElapsed: elapsed(),
 };
-writeFileSync(`${OUT}/shots.json`, JSON.stringify(shots, null, 2) + '\n');
+writeFileSync("/home/hatch/workspace/pinball-entry-v34/dev/shots.json", JSON.stringify(shots, null, 2) + '\n');
 console.log('shots.json written');
 await browser.close();
 if (errors.length) {

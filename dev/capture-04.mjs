@@ -50,10 +50,10 @@ for (let i = 0; i < 500 && !done; i++) {
     await page.screenshot({ path: `${OUT}/04-eclipse.jpg`, type: 'jpeg', quality: 85 });
     const fin = await st();
     console.log('SHOT 04-eclipse (ECLIPSE LIVE) at ' + elapsed() + ':', JSON.stringify(fin));
-    const shots = JSON.parse(readFileSync(`${OUT}/shots.json`, 'utf8'));
+    const shots = JSON.parse(readFileSync("/home/hatch/workspace/pinball-entry-v34/dev/shots.json", 'utf8'));
     shots['04-eclipse'] = { ...fin, at: elapsed(), file: '04-eclipse.jpg', eclipseTriggered: true, session: 2 };
     shots._meta.session2Note = '04-eclipse.jpg re-shot in a second live-play session (first session caught score 0 in the plunger lane); 01-03 are from session 1.';
-    writeFileSync(`${OUT}/shots.json`, JSON.stringify(shots, null, 2) + '\n');
+    writeFileSync("/home/hatch/workspace/pinball-entry-v34/dev/shots.json", JSON.stringify(shots, null, 2) + '\n');
     done = true;
     break;
   }
@@ -63,11 +63,11 @@ for (let i = 0; i < 500 && !done; i++) {
     await page.screenshot({ path: `${OUT}/04-eclipse.jpg`, type: 'jpeg', quality: 85 });
     const fin = await st();
     console.log('SHOT 04-eclipse (best live moment, eclipse did not trigger) at ' + elapsed() + ':', JSON.stringify(fin));
-    const shots = JSON.parse(readFileSync(`${OUT}/shots.json`, 'utf8'));
+    const shots = JSON.parse(readFileSync("/home/hatch/workspace/pinball-entry-v34/dev/shots.json", 'utf8'));
     shots['04-eclipse'] = { ...fin, at: elapsed(), file: '04-eclipse.jpg', eclipseTriggered: false, session: 2,
       note: 'ECLIPSE multiball did not trigger in either session; shot is the best real live-play moment (score ' + fin.score + ', unbanked ' + fin.unbanked + ', ' + fin.constellations + '/6 constellations).' };
     shots._meta.session2Note = '04-eclipse.jpg re-shot in a second live-play session (first session caught score 0 in the plunger lane); 01-03 are from session 1.';
-    writeFileSync(`${OUT}/shots.json`, JSON.stringify(shots, null, 2) + '\n');
+    writeFileSync("/home/hatch/workspace/pinball-entry-v34/dev/shots.json", JSON.stringify(shots, null, 2) + '\n');
     done = true;
     break;
   }
