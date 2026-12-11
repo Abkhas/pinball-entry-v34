@@ -19,21 +19,38 @@ import {
 } from './economy.js';
 import { drawTable } from './render.js';
 import { drawHud, drawReport } from './hud.js';
+import { drawDecisionPanel } from './panel.js';
 
 export const VIEW_W = 900;
 export const VIEW_H = 1420;
 export const HUD_H = 120;
+// Landscape canvas: 16:10, table scaled into the left region, the live
+// decision panel on the right. Driven by the viewport, never a query param.
+export const LAND_W = 1600;
+export const LAND_H = 1000;
+export const PANEL_X = 650;
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
-function fitCanvas() {
-  const scale = Math.min(window.innerWidth / VIEW_W, window.innerHeight / VIEW_H);
-  canvas.style.width = Math.floor(VIEW_W * scale) + 'px';
-  canvas.style.height = Math.floor(VIEW_H * scale) + 'px';
+function isLandscape() {
+  return window.innerWidth > window.innerHeight;
 }
-window.addEventListener('resize', fitCanvas);
-fitCanvas();
+
+function layoutCanvas() {
+  const land = isLandscape();
+  canvas.width = land ? LAND_W : VIEW_W;
+  canvas.height = land ? LAND_H : VIEW_H;
+  fitCanvas();
+}
+
+function fitCanvas() {
+  const scale = Math.min(window.innerWidth / canvas.width, window.innerHeight / canvas.height);
+  canvas.style.width = Math.floor(canvas.width * scale) + 'px';
+  canvas.style.height = Math.floor(canvas.height * scale) + 'px';
+}
+window.addEventListener('resize', layoutCanvas);
+layoutCanvas();
 
 // ---- game state ---------------------------------------------------------
 const G = {
@@ -365,34 +382,63 @@ function update() {
 }
 
 // ---- drawing ---------------------------------------------------------------
+// Portrait: exactly as before (900x1420 canvas, same play). Landscape:
+// the whole portrait scene scaled into the left region, the live decision
+// panel drawn by the game's own code on the right. Physics stays in table
+// space; only the render transform + panel change.
 function draw() {
-  ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+  if (!isLandscape()) {
+    ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+    drawHud(ctx, G, VIEW_W);
+    ctx.save();
+    ctx.translate(0, HUD_H);
+    drawTable(ctx, G);
+    ctx.restore();
+    if (G.mode === 'report' || G.mode === 'gameover') {
+      drawReport(ctx, G, VIEW_W, VIEW_H);
+    }
+    drawAttractOverlay();
+    return;
+  }
+  ctx.clearRect(0, 0, LAND_W, LAND_H);
+  const s = LAND_H / VIEW_H;
+  ctx.save();
+  ctx.scale(s, s);
   drawHud(ctx, G, VIEW_W);
   ctx.save();
   ctx.translate(0, HUD_H);
   drawTable(ctx, G);
   ctx.restore();
+  drawAttractOverlay();
+  ctx.restore();
+  // The report screen is full-canvas: skip the panel under it so its text
+  // cannot ghost through the report's translucent overlay.
+  if (G.mode !== 'report' && G.mode !== 'gameover') {
+    drawDecisionPanel(ctx, G, PANEL_X, LAND_W, LAND_H);
+  }
   if (G.mode === 'report' || G.mode === 'gameover') {
-    drawReport(ctx, G, VIEW_W, VIEW_H);
+    drawReport(ctx, G, LAND_W, LAND_H);
   }
-  if (G.mode === 'attract') {
-    ctx.fillStyle = 'rgba(4,5,10,0.55)';
-    ctx.fillRect(0, HUD_H, VIEW_W, VIEW_H - HUD_H);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffd76a';
-    ctx.font = 'bold 44px sans-serif';
-    ctx.fillText('ORRERY', VIEW_W / 2, 480);
-    ctx.fillStyle = '#dfe8ff';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.fillText('CLOCKWORK OBSERVATORY PINBALL', VIEW_W / 2, 524);
-    ctx.font = '16px sans-serif';
-    ctx.fillText('Light all 6 constellations to wake the ECLIPSE.', VIEW_W / 2, 570);
-    ctx.fillText('Bank your starlight on the ORBIT ramp —', VIEW_W / 2, 596);
-    ctx.fillText('unbanked starlight is LOST on drain.', VIEW_W / 2, 620);
-    ctx.fillStyle = '#ffd76a';
-    ctx.font = 'bold 22px sans-serif';
-    ctx.fillText('PRESS SPACE TO LAUNCH', VIEW_W / 2, 690);
-  }
+}
+
+function drawAttractOverlay() {
+  if (G.mode !== 'attract') return;
+  ctx.fillStyle = 'rgba(4,5,10,0.55)';
+  ctx.fillRect(0, HUD_H, VIEW_W, VIEW_H - HUD_H);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffd76a';
+  ctx.font = 'bold 44px sans-serif';
+  ctx.fillText('ORRERY', VIEW_W / 2, 480);
+  ctx.fillStyle = '#dfe8ff';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('CLOCKWORK OBSERVATORY PINBALL', VIEW_W / 2, 524);
+  ctx.font = '16px sans-serif';
+  ctx.fillText('Light all 6 constellations to wake the ECLIPSE.', VIEW_W / 2, 570);
+  ctx.fillText('Bank your starlight on the ORBIT ramp —', VIEW_W / 2, 596);
+  ctx.fillText('unbanked starlight is LOST on drain.', VIEW_W / 2, 620);
+  ctx.fillStyle = '#ffd76a';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText('PRESS SPACE TO LAUNCH', VIEW_W / 2, 690);
 }
 
 // ---- input -----------------------------------------------------------------

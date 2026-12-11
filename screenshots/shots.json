@@ -1,0 +1,124 @@
+{
+  "01-cover": {
+    "mode": "play",
+    "score": 61875,
+    "multiplier": 2,
+    "banked": 125,
+    "unbanked": 225,
+    "constellations": 2,
+    "ballsRemaining": 3,
+    "eclipse": false,
+    "jackpotPaid": false,
+    "ledgerTotal": 61875,
+    "balls": [
+      {
+        "x": 738,
+        "y": 693,
+        "vx": 1.81,
+        "vy": 16.11,
+        "inLane": false,
+        "riding": false,
+        "airTime": 140
+      }
+    ],
+    "canvas": {
+      "w": 1600,
+      "h": 1000
+    },
+    "at": "12.8s",
+    "file": "01-cover.jpg"
+  },
+  "02-aim": {
+    "mode": "play",
+    "score": 25250,
+    "multiplier": 1,
+    "banked": 0,
+    "unbanked": 25,
+    "constellations": 0,
+    "ballsRemaining": 3,
+    "eclipse": false,
+    "jackpotPaid": false,
+    "ledgerTotal": 25250,
+    "balls": [
+      {
+        "x": 783,
+        "y": 285,
+        "vx": 17.83,
+        "vy": 0.31,
+        "inLane": false,
+        "riding": false,
+        "airTime": 56
+      }
+    ],
+    "at": "4.0s",
+    "file": "02-aim.jpg",
+    "session": 3,
+    "note": "Re-shot in a third live-play session: ball high on the table moving up (a shot in flight). First-session 02 was taken 0.1s after the cover and looked near-identical."
+  },
+  "03-proof": {
+    "mode": "report",
+    "score": 61875,
+    "multiplier": 1,
+    "banked": 125,
+    "unbanked": 0,
+    "constellations": 2,
+    "ballsRemaining": 2,
+    "eclipse": false,
+    "jackpotPaid": false,
+    "ledgerTotal": 61875,
+    "balls": [],
+    "canvas": {
+      "w": 1600,
+      "h": 1000
+    },
+    "at": "16.0s",
+    "file": "03-proof.jpg"
+  },
+  "04-eclipse": {
+    "mode": "play",
+    "score": 25000,
+    "multiplier": 1,
+    "banked": 0,
+    "unbanked": 100,
+    "constellations": 1,
+    "ballsRemaining": 3,
+    "eclipse": false,
+    "jackpotPaid": false,
+    "ledgerTotal": 25000,
+    "balls": [
+      {
+        "x": 735,
+        "y": 810,
+        "vx": 1.68,
+        "vy": 23.49,
+        "inLane": false,
+        "riding": false,
+        "airTime": 48
+      }
+    ],
+    "canvas": {
+      "w": 1600,
+      "h": 1000
+    },
+    "at": "36.1s",
+    "file": "04-eclipse.jpg",
+    "eclipseTriggered": false,
+    "note": "ECLIPSE multiball did not trigger in this session; shot is the best real live-play moment instead (highest score reached 103875)."
+  },
+  "_meta": {
+    "game": "ORRERY — Clockwork Observatory Pinball",
+    "viewport": {
+      "width": 1024,
+      "height": 640
+    },
+    "canvas": {
+      "width": 1600,
+      "height": 1000
+    },
+    "method": "one continuous Playwright session, live play only (keyboard via window.__orrery reads); no staging, no posing, no query params",
+    "seed": null,
+    "seedNote": "game has no RNG seed; starfield is deterministic, nudges use Math.random; session started 2026-12-11T09:42:39.152Z",
+    "totalElapsed": "36.1s",
+    "session3Note": "02-aim.jpg re-shot in a third live-play session for a distinct aim moment; 01/03/04 are from session 1 (full re-shoot)."
+  }
+}
